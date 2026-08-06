@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Atenção!</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#card{
+    width:90%;
+    max-width:420px;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+h1{
+    color:#d80000;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:22px;
+    line-height:1.4;
+}
+
+button{
+    margin-top:25px;
+    background:#00a651;
+    color:white;
+    border:none;
+    padding:18px 35px;
+    font-size:24px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#surpresa{
+    display:none;
+    animation:zoom .4s;
+}
+
+@keyframes zoom{
+from{transform:scale(.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.grande{
+    font-size:44px;
+    color:#d80000;
+    font-weight:bold;
+}
+
+.final{
+    font-size:28px;
+    color:#008000;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="card">
+
+<div id="inicio">
+
+<h1>⚠️ ATENÇÃO!</h1>
+
+<p>
+Existe uma informação muito importante para você.
+</p>
+
+<p>
+Clique no botão abaixo.
+</p>
+
+<button onclick="mostrar()">
+👉 CLIQUE AQUI
+</button>
+
+</div>
+
+<div id="surpresa">
+
+<div style="font-size:80px;">😄</div>
+
+<div class="grande">
+JÁ ENVIOU<br>
+SEU RELATÓRIO<br>
+DE SERVIÇO?
+</div>
+
+<p class="final">
+📝 Hoje é o último dia!
+</p>
+
+<p>
+Obrigado pelo seu empenho! 😊
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function mostrar(){
+
+document.getElementById("inicio").style.display="none";
+document.getElementById("surpresa").style.display="block";
+
+navigator.vibrate?.([120,80,120]);
+
+let audio=new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg");
+audio.play().catch(()=>{});
+
+}
+
+</script>
+
+</body>
+</html>
